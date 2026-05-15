@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Fingerprint, CheckCircle, AlertCircle, RefreshCw } from 'lucide-react';
+import { Fingerprint, CheckCircle } from 'lucide-react';
 
 export function Enrollment() {
-  const [step, setStep] = useState(1);
+  const [step] = useState(1);
   const [quality, setQuality] = useState(0);
   const [status, setStatus] = useState<'idle' | 'capturing' | 'success' | 'error'>('idle');
 

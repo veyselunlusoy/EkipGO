@@ -5,7 +5,7 @@ import { Enrollment } from './components/Enrollment';
 
 function App() {
   return (
-    <Router>
+    <Router basename="/EkipGO">
       <div className="flex h-screen bg-background text-gray-100 overflow-hidden">
         <Sidebar />
         <main className="flex-1 overflow-y-auto p-8 relative">
