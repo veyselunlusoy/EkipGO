@@ -3,9 +3,15 @@ import { Sidebar } from './components/Sidebar';
 import { Dashboard } from './components/Dashboard';
 import { Enrollment } from './components/Enrollment';
 
+function getBasename() {
+  const base = import.meta.env.BASE_URL;
+  if (base === '/') return undefined;
+  return base.replace(/\/$/, '');
+}
+
 function App() {
   return (
-    <Router basename="/EkipGO">
+    <Router basename={getBasename()}>
       <div className="flex h-screen bg-background text-gray-100 overflow-hidden">
         <Sidebar />
         <main className="flex-1 overflow-y-auto p-8 relative">
