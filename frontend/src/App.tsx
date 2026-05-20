@@ -2,6 +2,8 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Sidebar } from './components/Sidebar';
 import { Dashboard } from './components/Dashboard';
 import { Enrollment } from './components/Enrollment';
+import { Personnel } from './components/Personnel';
+import { SettingsPage } from './components/Settings';
 
 function getBasename() {
   const base = import.meta.env.BASE_URL;
@@ -19,7 +21,9 @@ function App() {
           <div className="relative z-10 max-w-7xl mx-auto">
             <Routes>
               <Route path="/" element={<Dashboard />} />
+              <Route path="/personnel" element={<Personnel />} />
               <Route path="/enrollment" element={<Enrollment />} />
+              <Route path="/settings" element={<SettingsPage />} />
             </Routes>
           </div>
         </main>

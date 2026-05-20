@@ -1,13 +1,15 @@
 import { NavLink } from 'react-router-dom';
 import { LayoutDashboard, Users, Fingerprint, Settings, LogOut } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useI18n } from '../i18n';
 
 export function Sidebar() {
+  const { t } = useI18n();
   const links = [
-    { name: 'Dashboard', path: '/', icon: LayoutDashboard },
-    { name: 'Personnel', path: '/personnel', icon: Users },
-    { name: 'Enrollment', path: '/enrollment', icon: Fingerprint },
-    { name: 'Settings', path: '/settings', icon: Settings },
+    { name: t('dashboard'), path: '/', icon: LayoutDashboard },
+    { name: t('personnel'), path: '/personnel', icon: Users },
+    { name: t('enrollment'), path: '/enrollment', icon: Fingerprint },
+    { name: t('settings'), path: '/settings', icon: Settings },
   ];
 
   return (
@@ -56,7 +58,7 @@ export function Sidebar() {
       <div className="pt-4 border-t border-border">
         <button className="flex items-center gap-3 px-4 py-3 rounded-xl w-full text-gray-400 hover:text-red-400 hover:bg-red-400/10 transition-colors">
           <LogOut className="w-5 h-5" />
-          <span>Logout</span>
+          <span>{t('logout')}</span>
         </button>
       </div>
     </div>

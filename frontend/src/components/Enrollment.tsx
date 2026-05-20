@@ -1,33 +1,34 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Fingerprint, CheckCircle } from 'lucide-react';
+import { api } from '../api';
+import { useI18n } from '../i18n';
 
 export function Enrollment() {
+  const { t } = useI18n();
   const [step] = useState(1);
   const [quality, setQuality] = useState(0);
   const [status, setStatus] = useState<'idle' | 'capturing' | 'success' | 'error'>('idle');
+  const [error, setError] = useState('');
 
-  const startCapture = () => {
+  const startCapture = async () => {
     setStatus('capturing');
-    // Simulate capture process
-    let currentQuality = 0;
-    const interval = setInterval(() => {
-      currentQuality += Math.floor(Math.random() * 15) + 5;
-      if (currentQuality >= 85) {
-        clearInterval(interval);
-        setQuality(85);
-        setStatus('success');
-      } else {
-        setQuality(currentQuality);
-      }
-    }, 500);
+    setError('');
+    try {
+      const response = await api.post('/biometric/enroll', { employee_id: 1, finger_index: 1 });
+      setQuality(response.data.quality_score ?? 85);
+      setStatus('success');
+    } catch (err) {
+      setStatus('error');
+      setError('Capture failed. Check device connection and biometric mode.');
+    }
   };
 
   return (
     <div className="max-w-3xl mx-auto py-12">
       <header className="mb-10 text-center">
-        <h1 className="text-3xl font-bold text-white mb-2 tracking-tight">Biometric Enrollment</h1>
-        <p className="text-gray-400">Register a new fingerprint for an employee.</p>
+        <h1 className="text-3xl font-bold text-white mb-2 tracking-tight">{t('enrollmentTitle')}</h1>
+        <p className="text-gray-400">{t('enrollmentSubtitle')}</p>
       </header>
 
       <div className="glass-panel p-8">
@@ -55,13 +56,13 @@ export function Enrollment() {
                 <div className="w-24 h-24 mx-auto rounded-full bg-surface border border-border flex items-center justify-center mb-6">
                   <Fingerprint className="w-10 h-10 text-gray-400" />
                 </div>
-                <h3 className="text-xl font-medium text-white mb-2">Ready to Scan</h3>
+                <h3 className="text-xl font-medium text-white mb-2">{t('readyToScan')}</h3>
                 <p className="text-gray-400 mb-8 max-w-sm mx-auto">Please select the employee and ensure the Aratek A600 device is connected.</p>
                 <button 
                   onClick={startCapture}
                   className="bg-primary hover:bg-primary-hover text-white px-6 py-2.5 rounded-xl font-medium transition-colors"
                 >
-                  Start Capture
+                  {t('startCapture')}
                 </button>
               </motion.div>
             )}
@@ -109,7 +110,7 @@ export function Enrollment() {
                 <div className="w-24 h-24 mx-auto rounded-full bg-emerald-500/10 flex items-center justify-center mb-6">
                   <CheckCircle className="w-12 h-12 text-emerald-500" />
                 </div>
-                <h3 className="text-xl font-medium text-white mb-2">Capture Successful</h3>
+                <h3 className="text-xl font-medium text-white mb-2">{t('captureSuccess')}</h3>
                 <p className="text-gray-400 mb-8">Fingerprint template has been securely saved.</p>
                 
                 <div className="flex justify-center gap-4">
@@ -117,12 +118,22 @@ export function Enrollment() {
                     onClick={() => { setStatus('idle'); setQuality(0); }}
                     className="bg-surface hover:bg-surface/80 border border-border text-white px-6 py-2.5 rounded-xl font-medium transition-colors"
                   >
-                    Add Another
+                    {t('addAnother')}
                   </button>
                   <button className="bg-primary hover:bg-primary-hover text-white px-6 py-2.5 rounded-xl font-medium transition-colors">
-                    Complete Registration
+                    {t('completeRegistration')}
                   </button>
                 </div>
+              </motion.div>
+            )}
+            {status === 'error' && (
+              <motion.div
+                key="error"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="text-center text-rose-400"
+              >
+                {error}
               </motion.div>
             )}
           </AnimatePresence>

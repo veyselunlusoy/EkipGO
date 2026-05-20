@@ -52,4 +52,8 @@ class AratekScanner:
         # self._lib.LAPI_CloseDevice()
         pass
 
+    @property
+    def is_ready(self) -> bool:
+        return bool(self._lib and self._initialized)
+
 scanner = AratekScanner()

@@ -21,6 +21,7 @@ services:
       - "8000:8000"
     environment:
       - DATABASE_URL=postgresql://postgres:postgres@db:5432/biometric_db
+      - BIOMETRIC_MODE=real
     depends_on:
       - db
     volumes:
@@ -35,6 +36,7 @@ services:
     environment:
       - VITE_API_TARGET=http://backend:8000
       - VITE_BASE_PATH=/
+      - VITE_BIOMETRIC_MODE=real
     depends_on:
       - backend
     volumes:
