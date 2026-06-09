@@ -22,6 +22,15 @@ services:
     environment:
       - DATABASE_URL=postgresql://postgres:postgres@db:5432/biometric_db
       - BIOMETRIC_MODE=real
+      - ARATEK_DEVICE_TIMEOUT_MS=5000
+      - ARATEK_CAPTURE_TIMEOUT_MS=10000
+      - ARATEK_RETRY_COUNT=3
+      - ARATEK_RETRY_DELAY_MS=500
+      - ARATEK_MIN_QUALITY_SCORE=40
+      - ARATEK_MATCH_THRESHOLD=60
+      - ARATEK_IMAGE_WIDTH=300
+      - ARATEK_IMAGE_HEIGHT=400
+      - ARATEK_IMAGE_DPI=500
     depends_on:
       - db
     volumes:
